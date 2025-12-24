@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Meu Amor - Feliz Natal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+        }
+
+        :root {
+            --primary: #b91c1c;
+            --primary-dark: #7f1d1d;
+            --primary-light: #fecaca;
+            --secondary: #1e40af;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg: #ffffff;
+            --card-bg: #ffffff;
+            --border: #e5e7eb;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --gold: #d97706;
+            --green: #065f46;
+        }
+
+        .dark-mode {
+            --primary: #dc2626;
+            --primary-dark: #991b1b;
+            --primary-light: #fca5a5;
+            --secondary: #3b82f6;
+            --text: #f3f4f6;
+            --text-light: #d1d5db;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --gold: #f59e0b;
+            --green: #10b981;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: all 0.5s ease;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Botão tema */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+            background: var(--primary-dark);
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Flocos de neve */
+        .snowflake {
+            position: fixed;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        /* Layout principal */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .active-page {
+            display: flex;
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* Página 1 - Convite */
+        .invitation-page .envelope-container {
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            position: relative;
+            cursor: pointer;
+            border-radius: 12px;
+            box-shadow: 
+                0 20px 40px var(--shadow),
+                0 8px 16px rgba(185, 28, 28, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .envelope:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 30px 60px var(--shadow),
+                0 12px 24px rgba(185, 28, 28, 0.3);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                transparent 45%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                transparent 55%);
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .envelope-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .envelope-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: white;
+            opacity: 0.8;
+        }
+
+        /* Página 2 - Mensagem */
+        .message-page .love-message {
+            background: var(--card-bg);
+            padding: 50px 40px;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            box-shadow: 0 20px 60px var(--shadow);
+            max-width: 600px;
+            position: relative;
+        }
+
+        .love-message::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--gold));
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .love-message h1 {
+            color: var(--primary);
+            font-size: 36px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .love-message p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: var(--text);
+            text-align: justify;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-style: italic;
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        /* Botões */
+        .next-btn {
+            margin-top: 40px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 24px rgba(185, 28, 28, 0.3);
+        }
+
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(185, 28, 28, 0.4);
+        }
+
+        /* Página 3 - Contagem */
+        .countdown-page .days-count {
+            font-size: 120px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 30px 0;
+            text-shadow: 3px 3px 0 var(--primary-light);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .date-info {
+            background: var(--card-bg);
+            padding: 25px 40px;
+            border-radius: 15px;
+            border: 2px solid var(--border);
+            margin-top: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        /* Página 4 - Cartinhas */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 40px;
+        }
+
+        .card {
+            height: 450px;
+            perspective: 1500px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 50px var(--shadow);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: 3px solid var(--primary-light);
+            color: white;
+        }
+
+        .card-front h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .card-back {
+            background: var(--card-bg);
+            color: var(--text);
+            transform: rotateY(180deg);
+            border: 2px solid var(--border);
+            text-align: left;
+            overflow-y: auto;
+        }
+
+        .card-back h3 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 15px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .card-back p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 17px;
+            text-align: justify;
+        }
+
+        /* Página 5 - Árvore */
+        .tree-container {
+            margin: 40px 0 60px;
+            position: relative;
+        }
+
+        .tree {
+            width: 250px;
+            height: 350px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .tree-part {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 100px solid var(--green);
+            filter: drop-shadow(0 10px 20px var(--shadow));
+        }
+
+        .tree-1 { bottom: 0; left: 65px; }
+        .tree-2 { bottom: 70px; left: 75px; border-bottom-width: 90px; }
+        .tree-3 { bottom: 140px; left: 85px; border-bottom-width: 80px; }
+
+        .trunk {
+            position: absolute;
+            width: 20px;
+            height: 40px;
+            background: #78350f;
+            bottom: 0;
+            left: 170px;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .star {
+            position: absolute;
+            top: -35px;
+            left: 205px;
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            filter: drop-shadow(0 0 10px var(--gold));
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .gifts-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 60px 0 40px;
+        }
+
+        .gift {
+            width: 120px;
+            height: 120px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .gift:hover {
+            transform: translateY(-15px) scale(1.1);
+        }
+
+        .gift-box {
+            width: 100%;
+            height: 80px;
+            background: var(--primary);
+            position: absolute;
+            bottom: 0;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .gift-lid {
+            width: 110%;
+            height: 30px;
+            background: var(--primary-dark);
+            position: absolute;
+            top: 0;
+            left: -5%;
+            border-radius: 8px 8px 4px 4px;
+        }
+
+        .gift-ribbon {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 3px;
+            background: var(--primary-light);
+            border-radius: 2px;
+        }
+
+        .gift-tag {
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            color: var(--text);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px var(--shadow);
+            border: 2px solid var(--border);
+            white-space: nowrap;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 2px solid var(--border);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .envelope {
+                width: 280px;
+                height: 190px;
+            }
+            
+            .days-count {
+                font-size: 80px;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+            
+            .card {
+                height: 420px;
+            }
+            
+            .gifts-container {
+                gap: 25px;
+            }
+            
+            .gift {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page {
+                padding: 20px 15px;
+            }
+            
+            .envelope {
+                width: 240px;
+                height: 160px;
+            }
+            
+            .love-message {
+                padding: 30px 20px;
+            }
+            
+            .card {
+                height: 400px;
+            }
+            
+            .gift {
+                width: 90px;
+                height: 90px;
+            }
+        }
+
+        /* Elementos decorativos */
+        .ornament {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .ornament:nth-child(3n) { background: var(--secondary); }
+        .ornament:nth-child(3n+1) { background: var(--gold); }
+        .ornament:nth-child(3n+2) { background: var(--green); }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+
+    <!-- Página 1 -->
+    <div id="page1" class="page active-page invitation-page">
+        <h1 style="font-size: 44px; color: var(--primary); margin-bottom: 20px; font-weight: 700;">
+            Para Meu Amor
+        </h1>
+        <p style="font-size: 20px; max-width: 600px; line-height: 1.6; color: var(--text); margin-bottom: 40px;">
+            Um presente especial do seu amor, feito com todo carinho e dedicação. 
+            Clique no envelope para descobrir uma surpresa que vem diretamente do meu coração.
+        </p>
+        <div class="envelope-container">
+            <div class="envelope" onclick="openEnvelope()">
+                <div class="envelope-front">
+                    <div class="envelope-title">FELIZ NATAL</div>
+                    <div style="font-size: 16px; opacity: 0.9; margin-top: 25px;">Clique para abrir</div>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top: 60px; color: var(--text-light); font-size: 18px;">
+            Com todo meu amor,<br>
+            <span style="font-size: 22px; font-weight: 600; color: var(--primary);">Paulo Tomaz</span>
+        </p>
+    </div>
+
+    <!-- Página 2 -->
+    <div id="page2" class="page message-page">
+        <div class="love-message">
+            <h1>Feito com amor pelo seu amor</h1>
+            <p>
+                Minha querida, cada detalhe deste presente foi cuidadosamente pensado em você. 
+                Assim como o Natal traz luz ao mundo, você ilumina minha vida.
+            </p>
+            <p>
+                Este não é apenas um site, é um pedaço do meu coração transformado em código, 
+                tudo para expressar o que sinto por você de forma única e especial.
+            </p>
+            <div class="signature">
+                Com todo meu amor,<br>
+                <strong>Paulo Tomaz</strong>
+            </div>
+        </div>
+        <button class="next-btn" onclick="nextPage(3)">Descobrir Nosso Tempo Juntos</button>
+    </div>
+
+    <!-- Página 3 -->
+    <div id="page3" class="page countdown-page">
+        <h1 style="font-size: 42px; color: var(--primary); margin-bottom: 30px; font-weight: 600;">
+            Nossa Jornada de Amor
+        </h1>
+        <p style="font-size: 24px; color: var(--text); margin-bottom: 10px;">
+            Juntos desde:
+        </p>
+        <div class="days-count" id="daysCount">---</div>
+        <p style="font-size: 20px; color: var(--text-light); margin-bottom: 40px;" id="daysText">
+            dias de felicidade completa
+        </p>
+        <div class="date-info">
+            <div style="font-size: 20px; color: var(--text);">07 de Setembro de 2025</div>
+            <div style="font-size: 24px; color: var(--primary); font-weight: 600; margin-top: 10px;">
+                Um dia que mudou minha vida
+            </div>
+        </div>
+        <button class="next-btn" onclick="nextPage(4)" style="margin-top: 60px;">
+            Ler Nossas Cartinhas de Amor
+        </button>
+    </div>
+
+    <!-- Página 4 -->
+    <div id="page4" class="page letters-page">
+        <h1 style="font-size: 42px; color: var(--primary); margin-bottom: 20px; font-weight: 600;">
+            Cartas do Meu Coração
+        </h1>
+        <p style="font-size: 20px; max-width: 700px; line-height: 1.6; color: var(--text); margin-bottom: 50px;">
+            Três cartinhas especiais, cada uma guardando sentimentos que crescem a cada dia ao seu lado.
+        </p>
+        
+        <div class="cards-container">
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h2>Meu Amor por Você</h2>
+                        <p style="margin-top: 20px; opacity: 0.9;">Clique para ler</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Meu Amor Eterno</h3>
+                        <p>Minha princesa, desde 07 de setembro de 2025, minha vida ganhou cores que nunca imaginei existir. Cada dia ao seu lado é uma bênção.</p>
+                        <p>Seu sorriso ilumina meus dias mais sombrios, sua voz acalma minha alma, seu amor preenche cada espaço do meu coração.</p>
+                        <p>Neste Natal, quero que saiba que você é o maior presente que a vida poderia me dar.</p>
+                        <p style="margin-top: 30px; font-style: italic; color: var(--primary);">Para sempre seu,<br><strong>Paulo</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h2>Natal Com Você</h2>
+                        <p style="margin-top: 20px; opacity: 0.9;">Clique para ler</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Nossa Primeira Magia Natalina</h3>
+                        <p>Minha amor, este é o primeiro Natal desde que nos encontramos, e mesmo distantes, sinto você mais perto que nunca.</p>
+                        <p>Prometo que nos próximos Natais estarei ao seu lado, abraçando você debaixo da árvore, criando memórias inesquecíveis.</p>
+                        <p>Você é a magia que faltava na minha vida. Com você, cada dia é Natal.</p>
+                        <p style="margin-top: 30px; font-style: italic; color: var(--primary);">Com saudades infinitas,<br><strong>Paulo Tomaz</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h2>Nosso Futuro</h2>
+                        <p style="margin-top: 20px; opacity: 0.9;">Clique para ler</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>O Amanhã Que Sonhamos</h3>
+                        <p>Minha vida, enquanto escrevo estas palavras, vejo claramente todos os futuros que construiremos juntos.</p>
+                        <p>Vejo nós dois envelhecendo lado a lado, criando tradições, compartilhando sonhos e construindo uma família.</p>
+                        <p>Você é meu presente, meu futuro, meu tudo. Mal posso esperar para viver cada momento ao seu lado.</p>
+                        <p style="margin-top: 30px; font-style: italic; color: var(--primary);">Te amo infinitamente,<br><strong>Seu Paulo</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="next-btn" onclick="nextPage(5)" style="margin-top: 60px;">
+            Visitar Nossa Árvore de Recordações
+        </button>
+    </div>
+
+    <!-- Página 5 -->
+    <div id="page5" class="page tree-page">
+        <h1 style="font-size: 42px; color: var(--primary); margin-bottom: 15px; font-weight: 600;">
+            Nossa Árvore das Lembranças
+        </h1>
+        <p style="font-size: 20px; max-width: 600px; line-height: 1.6; color: var(--text); margin-bottom: 30px;">
+            Assim como esta árvore cresce e se ilumina, nosso amor cresce a cada dia.
+        </p>
+        <p style="color: var(--primary); font-size: 18px; margin-bottom: 50px;">
+            Clique nos presentes para descobrir mensagens especiais
+        </p>
+
+        <div class="tree-container">
+            <div class="tree">
+                <div class="tree-part tree-1"></div>
+                <div class="tree-part tree-2"></div>
+                <div class="tree-part tree-3"></div>
+                <div class="trunk"></div>
+                <div class="star"></div>
+            </div>
+
+            <div class="gifts-container">
+                <div class="gift" onclick="openModal('romantic')">
+                    <div class="gift-lid"></div>
+                    <div class="gift-box"></div>
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-tag">Mensagem Romântica</div>
+                </div>
+
+                <div class="gift" onclick="openModal('promises')">
+                    <div class="gift-lid"></div>
+                    <div class="gift-box" style="background: var(--secondary);"></div>
+                    <div class="gift-ribbon" style="background: #93c5fd;"></div>
+                    <div class="gift-tag">Minhas Promessas</div>
+                </div>
+
+                <div class="gift" onclick="openModal('surprise')">
+                    <div class="gift-lid"></div>
+                    <div class="gift-box" style="background: var(--gold);"></div>
+                    <div class="gift-ribbon" style="background: #fcd34d;"></div>
+                    <div class="gift-tag">Surpresa Especial</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 70px; max-width: 700px; color: var(--text);">
+            <p style="font-size: 22px; line-height: 1.8; margin-bottom: 25px;">
+                Minha princesa, assim como cada presente guarda uma surpresa, 
+                cada dia ao seu lado guarda uma nova razão para te amar mais.
+            </p>
+            <p style="font-size: 22px; line-height: 1.8; margin-bottom: 40px;">
+                Que possamos celebrar muitos Natais juntos, enchendo nossa vida 
+                de memórias inesquecíveis.
+            </p>
+            <p style="font-style: italic; color: var(--primary); font-size: 20px; margin-bottom: 20px;">
+                Com todo meu amor neste Natal e sempre,
+            </p>
+            <div style="font-size: 28px; color: var(--primary-dark); font-weight: 600;">
+                Paulo Tomaz
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        let darkMode = false;
+        let snowInterval;
+
+        // Tema claro/escuro
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            darkMode = !darkMode;
+            document.body.classList.toggle('dark-mode', darkMode);
+            document.getElementById('themeToggle').textContent = darkMode ? '☀️' : '🌙';
+            
+            if (darkMode) {
+                createSnow();
+            } else {
+                removeSnow();
+            }
+        });
+
+        // Neve
+        function createSnow() {
+            removeSnow();
+            snowInterval = setInterval(() => {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.width = Math.random() * 5 + 3 + 'px';
+                snowflake.style.height = snowflake.style.width;
+                snowflake.style.opacity = Math.random() * 0.6 + 0.3;
+                snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                
+                document.body.appendChild(snowflake);
+                
+                setTimeout(() => {
+                    if (snowflake.parentNode) {
+                        snowflake.remove();
+                    }
+                }, 7000);
+            }, 100);
+        }
+
+        function removeSnow() {
+            clearInterval(snowInterval);
+            document.querySelectorAll('.snowflake').forEach(s => s.remove());
+        }
+
+        // Dias juntos
+        function calculateDays() {
+            const startDate = new Date('2025-09-07');
+            const today = new Date();
+            const diffTime = today - startDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            document.getElementById('daysCount').textContent = diffDays;
+            
+            let text = "dias de felicidade completa";
+            if (diffDays < 30) text = "dias de um amor que está apenas começando";
+            else if (diffDays < 100) text = "dias de um amor que cresce a cada dia";
+            
+            document.getElementById('daysText').textContent = text;
+        }
+
+        // Navegação
+        function nextPage(pageNum) {
+            document.querySelector('.page.active-page').classList.remove('active-page');
+            document.getElementById(`page${pageNum || currentPage + 1}`).classList.add('active-page');
+            currentPage = pageNum || currentPage + 1;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            if (currentPage === 3) calculateDays();
+        }
+
+        function openEnvelope() {
+            document.querySelector('.envelope').style.transform = 'scale(0.95)';
+            setTimeout(() => nextPage(2), 300);
+        }
+
+        // Cartas
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        // Modal
+        function openModal(type) {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modalContent');
+            
+            let html = '';
+            switch(type) {
+                case 'romantic':
+                    html = `
+                        <h2 style="color: var(--primary); font-size: 32px; margin-bottom: 30px;">Mensagem Romântica Especial</h2>
+                        <div style="color: var(--text); font-size: 18px; line-height: 1.8;">
+                            <p style="margin-bottom: 20px;">Minha princesa, quando penso em você, meu coração acelera de uma forma única. Cada detalhe seu me encanta profundamente.</p>
+                            <p style="margin-bottom: 20px;">Você é a primeira coisa em que penso ao acordar e a última antes de dormir. Seu amor transformou minha vida completamente.</p>
+                            <p style="margin-bottom: 30px;">Prometo amar você cada dia mais, cuidar do seu coração como se fosse o meu, e fazer de nossa história a mais linda que poderia existir.</p>
+                            <div style="border-top: 2px solid var(--border); padding-top: 25px; text-align: right;">
+                                <p style="font-style: italic; color: var(--primary); font-size: 20px;">Com todo meu amor,<br><strong>Paulo</strong></p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'promises':
+                    html = `
+                        <h2 style="color: var(--primary); font-size: 32px; margin-bottom: 30px;">Minhas Promessas Para Você</h2>
+                        <div style="color: var(--text);">
+                            <ul style="list-style: none; padding: 0; margin: 0;">
+                                <li style="margin-bottom: 15px; padding-left: 30px; position: relative; font-size: 18px;">
+                                    <span style="position: absolute; left: 0; color: var(--primary); font-size: 24px;">✓</span>
+                                    Prometo te amar incondicionalmente
+                                </li>
+                                <li style="margin-bottom: 15px; padding-left: 30px; position: relative; font-size: 18px;">
+                                    <span style="position: absolute; left: 0; color: var(--primary); font-size: 24px;">✓</span>
+                                    Prometo ser seu porto seguro sempre
+                                </li>
+                                <li style="margin-bottom: 15px; padding-left: 30px; position: relative; font-size: 18px;">
+                                    <span style="position: absolute; left: 0; color: var(--primary); font-size: 24px;">✓</span>
+                                    Prometo fazer você sorrir todos os dias
+                                </li>
+                                <li style="margin-bottom: 15px; padding-left: 30px; position: relative; font-size: 18px;">
+                                    <span style="position: absolute; left: 0; color: var(--primary); font-size: 24px;">✓</span>
+                                    Prometo construir um futuro lindo ao seu lado
+                                </li>
+                                <li style="margin-bottom: 15px; padding-left: 30px; position: relative; font-size: 18px;">
+                                    <span style="position: absolute; left: 0; color: var(--primary); font-size: 24px;">✓</span>
+                                    Prometo respeitar e valorizar você sempre
+                                </li>
+                                <li style="margin-bottom: 30px; padding-left: 30px; position: relative; font-size: 18px;">
+                                    <span style="position: absolute; left: 0; color: var(--primary); font-size: 24px;">✓</span>
+                                    Prometo fazer 2026 o ano mais especial da sua vida
+                                </li>
+                            </ul>
+                            <div style="background: rgba(185, 28, 28, 0.1); padding: 25px; border-radius: 12px; border-left: 4px solid var(--primary);">
+                                <p style="font-style: italic; color: var(--primary); font-size: 18px; text-align: center;">
+                                    Estas promessas são sagradas para mim. Guardarei cada uma no meu coração.
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'surprise':
+                    html = `
+                        <div style="text-align: center; color: var(--text);">
+                            <div style="width: 80px; height: 80px; background: var(--gold); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); margin: 0 auto 30px; animation: pulse 2s ease-in-out infinite;"></div>
+                            <h2 style="color: var(--primary); font-size: 36px; margin-bottom: 20px;">Minha Surpresa Especial!</h2>
+                            <p style="font-size: 24px; color: var(--primary-dark); margin-bottom: 30px;">
+                                Minha princesa, a maior surpresa é o que sinto por você!
+                            </p>
+                            <div style="font-size: 18px; line-height: 1.8;">
+                                <p style="margin-bottom: 20px;">Prepare-se para o ano mais incrível da sua vida! Tenho tantos planos especiais para nós dois em 2026...</p>
+                                <p style="margin-bottom: 30px;">Dias inesquecíveis, momentos mágicos e um amor que só cresce estão por vir. Você merece tudo de melhor.</p>
+                                <div style="background: rgba(185, 28, 28, 0.1); padding: 30px; border-radius: 15px; border: 2px solid var(--border);">
+                                    <p style="font-size: 26px; color: var(--primary); font-weight: 600; margin-bottom: 15px;">
+                                        Eu te amo mais do que todas as palavras podem expressar!
+                                    </p>
+                                    <p style="font-size: 20px; color: var(--text);">
+                                        Este é apenas o começo da nossa linda história...
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            content.innerHTML = html;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Decorar com ornamentos
+        function decorate() {
+            for (let i = 0; i < 15; i++) {
+                const ornament = document.createElement('div');
+                ornament.className = 'ornament';
+                ornament.style.left = Math.random() * 100 + 'vw';
+                ornament.style.top = Math.random() * 100 + 'vh';
+                ornament.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(ornament);
+            }
+        }
+
+        // Inicializar
+        window.onload = function() {
+            calculateDays();
+            decorate();
+            
+            const today = new Date();
+            const footer = document.createElement('div');
+            footer.style.position = 'fixed';
+            footer.style.bottom = '15px';
+            footer.style.right = '20px';
+            footer.style.color = 'var(--text-light)';
+            footer.style.fontSize = '14px';
+            footer.style.zIndex = '100';
+            footer.style.padding = '10px 15px';
+            footer.style.background = 'var(--card-bg)';
+            footer.style.borderRadius = '20px';
+            footer.style.border = '2px solid var(--border)';
+            footer.textContent = `Criado com amor por Paulo Tomaz • ${today.toLocaleDateString('pt-BR')}`;
+            document.body.appendChild(footer);
+        };
+
+        // Teclas
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        // DIAS JUNTOS - CÁLCULO CORRETO
+function calculateDays() {
+    const startDate = new Date('2025-09-07T00:00:00'); // Começo do dia 07/09/2025
+    const today = new Date(); // Data atual
+    
+    // Ajustar ambas as datas para meia-noite para cálculo preciso
+    const startMidnight = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+    const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    
+    // Calcular diferença em milissegundos
+    const diffTime = todayMidnight - startMidnight;
+    
+    // Converter para dias (arredondar para baixo para dias completos)
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    
+    // Se for negativo (ainda não chegou na data), mostrar 0
+    const daysTogether = diffDays >= 0 ? diffDays : 0;
+    
+    document.getElementById('daysCount').textContent = daysTogether.toLocaleString('pt-BR');
+    
+    // Texto dinâmico baseado na quantidade de dias
+    let text = "dias de felicidade completa";
+    if (daysTogether === 1) text = "dia de felicidade completa";
+    else if (daysTogether < 7) text = "dias de um amor recém-nascido";
+    else if (daysTogether < 30) text = "dias de um amor que está apenas começando";
+    else if (daysTogether < 100) text = "dias de um amor que cresce a cada dia";
+    else if (daysTogether < 200) text = "dias de um amor que se fortalece";
+    else if (daysTogether < 365) text = "dias de um amor inabalável";
+    else if (daysTogether >= 365) text = "dias de um amor eterno";
+    
+    document.getElementById('daysText').textContent = text;
+    
+    // Debug no console (opcional)
+    console.log('Data início:', startMidnight.toLocaleDateString('pt-BR'));
+    console.log('Data atual:', todayMidnight.toLocaleDateString('pt-BR'));
+    console.log('Dias juntos:', daysTogether);
+}
+
+// CHAMAR A FUNÇÃO QUANDO A PÁGINA 3 FOR CARREGADA
+function showPage(pageNum) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active-page');
+    });
+    document.getElementById(`page${pageNum}`).classList.add('active-page');
+    
+    if (pageNum === 3) {
+        calculateDays(); // Calcular dias quando mostrar a página 3
+    }
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// INICIALIZAR NA PÁGINA DE CARREGAMENTO
+window.onload = function() {
+    // Já calcular os dias se estiver na página 3
+    if (document.querySelector('#page3.active-page')) {
+        calculateDays();
+    }
+    
+    // Também calcular quando abrir o envelope (vai para página 2)
+    function openEnvelope() {
+        document.querySelector('.envelope').style.transform = 'scale(0.95)';
+        setTimeout(() => showPage(2), 300);
+    }
+};
+
+// PARA TESTAR NO CONSOLE
+function testDates() {
+    console.log('=== TESTE DE DATAS ===');
+    const start = new Date('2025-09-07T00:00:00');
+    const hoje = new Date();
+    
+    console.log('Data início:', start.toLocaleDateString('pt-BR'), start.toISOString());
+    console.log('Data atual:', hoje.toLocaleDateString('pt-BR'), hoje.toISOString());
+    
+    // Cálculo manual
+    const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    const hojeMidnight = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+    const diff = Math.floor((hojeMidnight - startMidnight) / (1000 * 60 * 60 * 24));
+    
+    console.log('Dias entre:', diff);
+    console.log('=== FIM TESTE ===');
+}
+
+// Para executar o teste, chame testDates() no console
+function calculateDays() {
+    const startDate = new Date('2025-09-07');
+    const today = new Date();
+    
+    // Ajustar para meia-noite
+    const start = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+    const now = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    
+    // Calcular diferença em dias (arredondando para cima)
+    const diffTime = now - start;
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    
+    // Garantir que não seja negativo
+    const daysTogether = Math.max(diffDays, 0);
+    
+    document.getElementById('daysCount').textContent = daysTogether.toLocaleString('pt-BR');
+    
+    // Restante do código...
+}
+    </script>
+</body>
+</html>
